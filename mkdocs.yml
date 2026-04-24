@@ -1,0 +1,35 @@
+site_name: "The 30-Day AI Engineer's Playbook"
+site_description: "Turn Messy AI Code into Production-Ready Systems"
+site_url: https://zakidemo.github.io/30-day-ai-engineer
+repo_url: https://github.com/zakidemo/30-day-ai-engineer
+repo_name: zakidemo/30-day-ai-engineer
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: indigo
+      accent: amber
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quickstart.md
+  - User Guide:
+    - Project Structure: guide/structure.md
+    - Configuration: guide/configuration.md
+    - Testing: guide/testing.md
+  - Prompt Library: guide/prompts.md
+  - API Reference:
+    - Overview: api/overview.md
+
+markdown_extensions:
+  - admonitions
+  - pymdownx.highlight
+  - pymdownx.superfences

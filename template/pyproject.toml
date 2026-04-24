@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "my-ai-project"
+version = "0.1.0"
+description = "A professional AI project built with The 30-Day AI Engineer's Playbook"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Your Name", email = "you@example.com"}]
+keywords = ["machine-learning", "deep-learning", "pytorch"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.0,<3.0",
+    "torchvision>=0.15",
+    "numpy>=1.24,<2.0",
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "wandb>=0.15",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.3", "pytest-cov>=4.1", "black>=23.3", "isort>=5.12", "flake8>=6.0", "mypy>=1.3", "pre-commit>=3.3"]
+docs = ["mkdocs>=1.5", "mkdocs-material>=9.1", "mkdocstrings[python]>=0.22"]
+
+[project.scripts]
+my-project = "my_ai_project.cli:main"
+
+[tool.black]
+line-length = 88
+target-version = ["py39", "py310", "py311"]
+
+[tool.isort]
+profile = "black"
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: slow tests", "gpu: GPU required"]
+addopts = "--tb=short -q"
